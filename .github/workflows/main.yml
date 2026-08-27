@@ -1,0 +1,26 @@
+name: os-in-browser
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+on: 
+  workflow_dispatch:
+    inputs:
+      os:
+        description: 'Operating system'
+        type: choice
+        required: true
+        default: 'windows-latest'
+        options:
+          - windows-latest
+          - ubuntu-latest
+          - macos-latest
+
+jobs:
+  remote:
+    runs-on: ${{ inputs.os }}
+    timeout-minutes: 360
+
+    steps:
+      - uses: kingdudely/os-in-browser.pages.dev-host@main
